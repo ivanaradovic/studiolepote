@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#593E32"></rect><text x="100" y="118" text-anchor="middle" font-family="Georgia,serif" font-size="62" letter-spacing="6" fill="#F5EFE7">IN</text></svg></template>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&amp;family=Oswald:wght@300;400;500;600&amp;family=Barlow:wght@300;400;500&amp;display=swap&amp;subset=latin,latin-ext">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#FFFCF9; }
+  body { font-family:'Barlow', sans-serif; color:#292522; }
+  a { color:#593E32; text-decoration:none; }
+  a:hover { color:#B78F86; }
+  *:focus-visible { outline:2px solid #B78F86; outline-offset:3px; }
+  ::selection { background:#E8CDBB; }
+  @media (max-width: 767px) {
+    h1 br, h2 br, h3 br { display:none !important; }
+    [data-divider] { display:none !important; }
+    [data-mobile-photo] { display:block !important; }
+    [data-owner-photo] { display:none !important; }
+    [data-media] { order:2 !important; }
+
+    [data-copy] { order:1 !important; }
+    [data-hero] p { white-space:normal !important; max-width:34ch !important; }
+    [data-srow] { grid-template-columns:1fr !important; }
+    [data-trio] { grid-template-columns:1fr !important; }
+    [data-stack] > * { flex:1 1 100% !important; min-width:0 !important; }
+    [data-rail] > div { flex:0 0 86% !important; min-width:0 !important; }
+    [data-rail-arrow] { display:none !important; }
+ [data-nav-links] { display:none !important; } [data-nav-burger] { display:flex !important; } }
+  @keyframes heroSettle { from { transform:scale(1.06); } to { transform:scale(1); } }
+</style>
+</helmet>
+
+<div ref="{{ pageRef }}" style="background:#FFFCF9;min-height:100vh;font-size:clamp(15px,4vw,17px);line-height:1.5;-webkit-font-smoothing:antialiased">
+
+  <div data-nav-bar="1" style="position:sticky;top:0;z-index:50;background:{{ navBg }};backdrop-filter:blur(10px);padding:clamp(14px,2.4vw,24px) clamp(20px,5vw,64px)">
+    <div style="max-width:1280px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between">
+      <div onClick="{{ goHome }}" style="cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:clamp(19px,4.4vw,26px);letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap;color:{{ navInk }}">{{ studioName }}</div>
+      <div data-nav-links="1" style="display:flex;align-items:center;gap:clamp(12px,2.6vw,36px);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:{{ navInk }}">
+        <div onClick="{{ goHome }}" style="cursor:pointer;padding-bottom:4px;border-bottom:1px solid {{ navHome }};transition:color .2s ease,border-color .2s ease" style-hover="color:{{ navHover }};border-bottom-color:{{ navHover }}">Početna</div>
+        <div onClick="{{ goUsluge }}" style="cursor:pointer;padding-bottom:4px;border-bottom:1px solid {{ navUsluge }};transition:color .2s ease,border-color .2s ease" style-hover="color:{{ navHover }};border-bottom-color:{{ navHover }}">Usluge</div>
+        <div onClick="{{ goCenovnik }}" style="cursor:pointer;padding-bottom:4px;border-bottom:1px solid {{ navCenovnik }};transition:color .2s ease,border-color .2s ease" style-hover="color:{{ navHover }};border-bottom-color:{{ navHover }}">Cenovnik</div>
+        <div onClick="{{ goKontakt }}" style="cursor:pointer;padding-bottom:4px;border-bottom:1px solid {{ navKontakt }};transition:color .2s ease,border-color .2s ease" style-hover="color:{{ navHover }};border-bottom-color:{{ navHover }}">Zakazivanje</div>
+      </div>
+      <div data-nav-burger="1" onClick="{{ toggleMenu }}" style="display:none;cursor:pointer;flex:none;width:40px;height:40px;align-items:center;justify-content:center;color:{{ navInk }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="{{ burgerPath }}"></path></svg>
+      </div>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="padding-top:14px;display:grid;justify-items:center;gap:2px;text-align:center">
+      <div onClick="{{ goHome }}" style="cursor:pointer;padding:14px 0;font-size:clamp(12px,3.2vw,14px);letter-spacing:0.16em;text-transform:uppercase;color:{{ navInk }}" style-hover="color:{{ navHover }}">Početna</div>
+      <div onClick="{{ goUsluge }}" style="cursor:pointer;padding:14px 0;font-size:clamp(12px,3.2vw,14px);letter-spacing:0.16em;text-transform:uppercase;color:{{ navInk }}" style-hover="color:{{ navHover }}">Usluge</div>
+      <div onClick="{{ goCenovnik }}" style="cursor:pointer;padding:14px 0;font-size:clamp(12px,3.2vw,14px);letter-spacing:0.16em;text-transform:uppercase;color:{{ navInk }}" style-hover="color:{{ navHover }}">Cenovnik</div>
+      <div onClick="{{ goKontakt }}" style="cursor:pointer;padding:14px 0;font-size:clamp(12px,3.2vw,14px);letter-spacing:0.16em;text-transform:uppercase;color:{{ navInk }}" style-hover="color:{{ navHover }}">Zakazivanje</div>
+    </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <!-- HERO / HEADER -->
+  <div data-no-reveal="1" data-hero="1" style="position:relative;margin-top:-88px;background:#C8A991;min-height:clamp(480px,72vh,720px);display:flex;flex-direction:column">
+    <img src="images/hero-studio.jpg" alt="Enterijer studija lepote" style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block;animation:heroSettle 2.4s cubic-bezier(0.22,1,0.36,1) both">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,20,16,0.74) 0%,rgba(30,20,16,0.42) 45%,rgba(30,20,16,0.12) 100%)"></div>
+
+    <div style="position:relative;flex:1;display:flex;align-items:center;width:100%;max-width:1408px;margin:0 auto;padding:clamp(150px,15vw,200px) clamp(20px,5vw,64px) clamp(44px,6vw,80px)">
+      <div style="max-width:620px">
+        <div style="display:flex;align-items:center;margin-bottom:14px">
+          <span style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#E8CDBB">{{ heroKicker }}</span>
+        </div>
+        <h1 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(44px,6.6vw,86px);line-height:1.14;margin:0 0 14px;color:#FFFCF9">{{ heroTitle }}</h1>
+        <p style="margin:0 0 34px;color:#EFDFD2;max-width:none;white-space:nowrap">{{ heroText }}</p>
+        <div onClick="{{ goKontakt }}" style="cursor:pointer;display:inline-block;background:#6E5140;color:#FFFCF9;padding:17px 40px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase" style-hover="background:#CDB79E;color:#30221D">Zakažite termin</div>
+      </div>
+    </div>
+  </div>
+
+  </sc-if>
+
+  <!-- ============ POČETNA ============ -->
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div>
+    <!-- USLUGE -->
+    <div style="background:#FFFFFF;border-top:1px solid #EFE2D6;border-bottom:1px solid #EFE2D6;padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px)">
+      <div style="max-width:1280px;margin:0 auto">
+        <div style="margin-bottom:clamp(32px,4vw,52px)">
+          <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(34px,4.4vw,56px);line-height:1.2;margin:0 0 8px;color:#9A6355">Naše usluge</h2>
+          <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.22em;text-transform:uppercase;color:#30221D;margin-bottom:16px">ŠTA RADIMO I ŠTA TIME DOBIJATE</div>
+          <p style="margin:0;color:#6B5348;max-width:46ch;text-wrap:balance">Četiri tretmana, jedan pristup: plan po Vašoj koži, provereni aparati i jasna cena pre početka.</p>
+        </div>
+        <div data-trio="1" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)">
+          <div>
+            <div data-media="1" style="border-radius:8px;aspect-ratio:4/5;overflow:hidden;margin-bottom:18px"><img src="images/epilacija-home.jpg" alt="Glatka koža bez održavanja" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block"></div>
+            <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:8px">01 / Laserska epilacija</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(22px,2.4vw,24px);line-height:1.2;min-height:2.4em;margin:0 0 12px;color:#30221D">Glatka koža <br>bez održavanja</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348">Bez brijanja, urastanja i stalnog razmišljanja o depilaciji. Koža ostaje glatka i negovana mnogo duže.</p>
+          </div>
+          <div>
+            <div data-media="1" style="border-radius:8px;aspect-ratio:4/5;overflow:hidden;margin-bottom:18px"><img src="images/awt-home.jpg" alt="Ravnija i čvršća koža" style="width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block"></div>
+            <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:8px">02 / AWT Shockwave</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(22px,2.4vw,24px);line-height:1.2;min-height:2.4em;margin:0 0 12px;color:#30221D">Ravnija i čvršća koža</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348">Akustični talasi pokreću cirkulaciju i zaglađuju potkožno tkivo. Bez oporavka posle tretmana.</p>
+          </div>
+          <div>
+            <div data-media="1" style="border-radius:8px;aspect-ratio:4/5;overflow:hidden;margin-bottom:18px"><img src="images/trajna-sminka-home.jpg" alt="Uređeni od jutra" style="width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block"></div>
+            <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:8px">03 / Trajna šminka</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(22px,2.4vw,24px);line-height:1.2;min-height:2.4em;margin:0 0 12px;color:#30221D">Uređeni od jutra</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348">Meko puder senčenje obrva i usana. Uredan izgled bez vremena provedenog pred ogledalom.</p>
+          </div>
+          <div>
+            <div data-media="1" style="border-radius:8px;aspect-ratio:4/5;overflow:hidden;margin-bottom:18px"><img src="images/lashlift.jpg?v=2" alt="Otvoren pogled bez maskare" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block"></div>
+            <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:8px">04 / Lash lift</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(22px,2.4vw,24px);line-height:1.2;min-height:2.4em;margin:0 0 12px;color:#30221D">Otvoren pogled <br>bez maskare</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348">Sopstvene trepavice podignute od korena, uz negu keratinom. Efekat traje do osam nedelja.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LASER U FOKUSU -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px);max-width:1408px;margin:0 auto">
+      <div data-stack="1" style="display:flex;flex-wrap:wrap;gap:clamp(28px,6vw,80px);align-items:flex-start;justify-content:space-between">
+        <div>
+          <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">Naša najtraženija usluga</div>
+          <h2 style="font-family: 'Oswald',sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(34px,4.4vw,56px); line-height: 1.2; margin: 0 0 22px; color: #9A6355">Laserska epilacija <br>po ceni koja ima smisla</h2>
+          <p style="margin:0 0 26px;color:#6B5348;max-width:44ch">Kvalitetan tretman ne mora da znači nedostupnu cenu. U našem salonu lasersku epilaciju rade stručni i medicinski potkovani terapeuti, uz individualan pristup i pažljivo odabranu tehnologiju. Sve to na lokaciji u centru grada, po ceni koja omogućava da kvalitetna nega bude deo vaše rutine.</p>
+          <div onClick="{{ goKontakt }}" style="cursor:pointer;display:inline-block;background:#6E5140;color:#FFFCF9;padding:16px 38px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase" style-hover="background:#CDB79E;color:#30221D">Zakažite Vaš termin</div>
+        </div>
+        <div style="display:grid;gap:14px">
+          <div style="background:#F7EFE7;border-radius:8px;padding:26px 28px">
+            <div style="font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,7vw,34px);color:#30221D;margin-bottom:8px">01</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;margin:0 0 8px;color:#30221D">Cena</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:44ch">Uz 3 uplaćena tretmana ostvarujete 20% popusta, a uz 6 uplaćenih tretmana 25% popusta.</p>
+          </div>
+          <div style="background:#F7EFE7;border-radius:8px;padding:26px 28px">
+            <div style="font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,7vw,34px);color:#30221D;margin-bottom:8px">02</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;margin:0 0 8px;color:#30221D">Kvalitet</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:44ch">Stručnost i sigurnost na prvom mestu, svaki tretman izvode profesionalci sa medicinskim iskustvom.</p>
+          </div>
+          <div style="background:#F7EFE7;border-radius:8px;padding:26px 28px">
+            <div style="font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(26px,7vw,34px);color:#30221D;margin-bottom:8px">03</div>
+            <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;margin:0 0 8px;color:#30221D">Lokacija</h3>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:44ch">Kvalitetna nega na adresi koja vam štedi vreme, u samom centru grada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- O VLASNICI -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px); display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:clamp(28px,4vw,88px); align-items: flex-start; max-width:1408px; margin: 0 auto">
+      <div data-media="1" data-owner-photo="1" style="position:relative;padding:0 0 26px 26px">
+        <div style="position:absolute;left:0;top:36px;bottom:0;width:1px;background:#DCC3AE"></div>
+        <div style="position: relative; background: url(&quot;images/o-studiju.jpg&quot;) center / cover no-repeat; border-radius: 8px; aspect-ratio: 4/5; display: flex; align-items: flex-end; padding: 20px">
+          
+        </div>
+        <div style="position:absolute;right:-14px;bottom:-14px;width:132px;height:132px;border-radius:50%;background:#E8CDBB;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#593E32;line-height:1.6">8 godina <br>iskustva</div>
+      </div>
+      <div data-copy="1">
+        <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">O studiju</div>
+        <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(34px,4.4vw,56px);line-height:1.2;margin:0 0 22px;color:#9A6355">Studio koji <br>vodi tim</h2>
+        <div data-mobile-photo="1" style="display:none;background:url(&quot;images/o-studiju.jpg&quot;) center / cover no-repeat;border-radius:8px;aspect-ratio:4/3;margin:0 0 22px"></div>
+        <div style="margin:0 0 20px;color:#6B5348;max-width:44ch"><p style="margin:0 0 11px">Ja sam Ana, vlasnica salona Industrija nege i lepote. Salon sam gradila kao mesto gde se nega i estetika spajaju sa savremenim standardima: proverena i testirana oprema, tretmani sa vidljivim i bezbednim rezultatima.</p><p style="margin:0">U timu su stručna i obučena lica, uključujući medicinski potkovane saradnike, pa svaki tretman prati individualan pristup, preciznost i sigurnost.</p></div>
+        <p style="margin:0 0 26px;color:#6B5348;max-width:44ch">Radimo isključivo po terminima. Vaše vreme je zaista Vaše, bez čekanja, bez gužve i bez žurbe.</p>
+        <div onClick="{{ goKontakt }}" style="cursor:pointer;display:inline-block;background:#6E5140;color:#FFFCF9;padding:16px 38px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase" style-hover="background:#CDB79E;color:#30221D">Zakažite termin</div>
+      </div>
+    </div>
+
+    <!-- REKLI SU O NAMA -->
+    <div style="background:#F7EFE7;padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px)">
+      <div style="max-width:1280px;margin:0 auto">
+        <div style="margin-bottom:clamp(26px,4.4vw,64px)">
+          <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(34px,4.4vw,56px);line-height:1.2;margin:0 0 8px;color:#9A6355">Rekli su o nama</h2>
+          <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.22em;text-transform:uppercase;color:#30221D">Iskustva klijentkinja</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px);width:100%;max-width:1200px;margin:0 auto">
+          <div data-rail-arrow="1" onClick="{{ railPrev }}" style="cursor:pointer;flex:none;width:48px;height:48px;border:1px solid #D8BFA9;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6E5140" style-hover="background:#6E5140;color:#FFFCF9;border-color:#6E5140">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"></path></svg>
+          </div>
+          <div data-rail="1" ref="{{ railRef }}" style="flex:1 1 0;width:auto;max-width:936px;margin:0 auto;min-width:0;display:flex;flex-wrap:nowrap;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:4px">
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Prvi put mi je neko objasnio šta laser može, a šta ne. Posle šest tretmana ne razmišljam više o brijanju.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t1.jpg" alt="Milica J." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Milica J.</div>
+            </div>
+          </div>
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Obrve izgledaju kao moje, samo uredne. Tačno ono što sam tražila, bez efekta tetovaže.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t2.jpg" alt="Ana T." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Ana T.</div>
+            </div>
+          </div>
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Dolazim posle posla i za sat vremena izađem kao nova. Nikad nikoga u čekaonici, nikad žurbe.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t3.jpg" alt="Jovana M." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Jovana M.</div>
+            </div>
+          </div>
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Posle AWT paketa koža na butinama je vidno čvršća. Nisam verovala da se toliko menja bez ikakvog oporavka.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t4.jpg" alt="Tijana P." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Tijana P.</div>
+            </div>
+          </div>
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Godinama sam se plašila trajne šminke. Ovde su mi prvo nacrtali oblik, pa smo radile tek kad sam bila sigurna.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t5.jpg" alt="Sanja R." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Sanja R.</div>
+            </div>
+          </div>
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Lash lift mi je promenio jutra. Ustanem i pogled je već otvoren, bez&nbsp;maskare i bez&nbsp;ekstenzija.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t6.jpg" alt="Nevena Đ." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Nevena Đ.</div>
+            </div>
+          </div>
+          <div style="flex:0 0 296px;min-width:0;background:#FFFFFF;border-radius:8px;padding:34px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;scroll-snap-align:start">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:72px;line-height:0.7;height:44px;color:#E7D8C9;user-select:none">”</div>
+            <p style="font-family:'Barlow',sans-serif;font-weight:300;font-size:clamp(15px,4.2vw,16.5px);line-height:1.55;margin:0 0 24px;color:#30221D;text-wrap:pretty">Cene su jasno napisane i nema naknadnih iznenađenja. Za mene je to znak da ljudi znaju šta rade.</p>
+            <div style="margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none"><img src="images/t1.jpg" alt="Marija S." style="width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block"></div>
+              <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.16em;text-transform:uppercase;color:#30221D">Marija S.</div>
+            </div>
+          </div>
+          </div>
+          <div data-rail-arrow="1" onClick="{{ railNext }}" style="cursor:pointer;flex:none;width:48px;height:48px;border:1px solid #D8BFA9;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#6E5140" style-hover="background:#6E5140;color:#FFFCF9;border-color:#6E5140">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"></path></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POKLON VAUČER -->
+    <div style="background:#30221D;color:#EFDFD2;padding:clamp(46px,6vw,104px) clamp(20px,5vw,64px)">
+      <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(32px,5vw,72px);align-items:center">
+        <div>
+          <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#CDB79E;margin-bottom:10px">Poklon vaučer</div>
+          <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(32px,4.2vw,52px);line-height:1.2;margin:0 0 18px;color:#FFFCF9">Poklonite vreme, <br>ne još jednu stvar</h2>
+          <p style="margin:0;color:#C4AA9A;max-width:42ch">Vaučer se ne kupuje na iznos, već na tretman: izaberete tretman koji poklanjate, a iznos je jednak njegovoj ceni iz cenovnika.</p>
+        </div>
+        <div>
+          <div style="background: url(&quot;images/vaucer.jpg&quot;) center / cover no-repeat; border: 1px solid #6B5348; border-radius: 8px; aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; margin-bottom: 28px"></div>
+          <div onClick="{{ goKontakt }}" style="cursor:pointer;display:inline-block;background:#E8CDBB;color:#30221D;padding:16px 38px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase" style-hover="background:#FFFCF9">Poručite vaučer</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px);max-width:1408px;margin:0 auto">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(26px,4vw,72px)">
+        <div>
+          <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(34px,4.4vw,56px);line-height:1.2;margin:0 0 18px;color:#9A6355">Česta pitanja</h2>
+          <p style="margin:0;color:#6B5348;max-width:34ch">Nemate odgovor na svoje pitanje? Pišite nam na Instagram ili na WhatsUp-u i javljamo se u toku dana.</p>
+        </div>
+        <div>
+          <div style="border-top:1px solid #E4D2C2">
+            <div style="border-bottom:1px solid #E4D2C2">
+              <div onClick="{{ f0 }}" style="cursor:pointer;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px 0" style-hover="color:#9A6355">
+                <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:500;margin:0;color:#9A6355">Koliko tretmana laserske epilacije je potrebno?</h3>
+                <span style="font-size:22px;line-height:1;color:#9A6355;flex:none">{{ s0 }}</span>
+              </div>
+              <sc-if value="{{ isF0 }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0 0 24px;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:52ch">Najčešće 6 do 8, u intervalu od 4 do 6 nedelja, jer dlačice nisu sve istovremeno u fazi rasta.</p>
+              </sc-if>
+            </div>
+            <div style="border-bottom:1px solid #E4D2C2">
+              <div onClick="{{ f1 }}" style="cursor:pointer;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px 0" style-hover="color:#9A6355">
+                <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:500;margin:0;color:#9A6355">Da li laserska epilacija&nbsp;boli?</h3>
+                <span style="font-size:22px;line-height:1;color:#9A6355;flex:none">{{ s1 }}</span>
+              </div>
+              <sc-if value="{{ isF1 }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0 0 24px;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:52ch">Osećaj je kao topao trzaj gumicom. Glava lasera hladi kožu tokom rada, pa se osetljive zone lako izdrže.</p>
+              </sc-if>
+            </div>
+            <div style="border-bottom:1px solid #E4D2C2">
+              <div onClick="{{ f2 }}" style="cursor:pointer;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px 0" style-hover="color:#9A6355">
+                <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:500;margin:0;color:#9A6355">Da li se laserska epilacija može raditi leti?</h3>
+                <span style="font-size:22px;line-height:1;color:#9A6355;flex:none">{{ s2 }}</span>
+              </div>
+              <sc-if value="{{ isF2 }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:0 0 24px;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:52ch"><div>Da, uz pravilnu pripremu i adekvatnu negu, laserska epilacija može bezbedno da se radi leti. Kako bi se postigli najbolji efekti potrebno je da:</div><div>• izbegavate sunčanje 7 dana pre i 7 dana nakon tretmana,</div><div>• redovno koristite SPF 30 ili više na tretiranoj regiji,</div><div>• koža na dan tretmana bude čista i bez mleka za telo, dezodoransa ili parfema.</div><div>Ne dozvolite da Vas mitovi spreče da započnete tretman baš onda kada želite glatku kožu.</div></div>
+              </sc-if>
+            </div>
+            <div style="border-bottom:1px solid #E4D2C2">
+              <div onClick="{{ f3 }}" style="cursor:pointer;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px 0" style-hover="color:#9A6355">
+                <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:500;margin:0;color:#9A6355">Koliko traje trajna šminka?</h3>
+                <span style="font-size:22px;line-height:1;color:#9A6355;flex:none">{{ s3 }}</span>
+              </div>
+              <sc-if value="{{ isF3 }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0 0 24px;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:52ch">Jednu do dve godine, zavisno od tipa kože i nege. Korekcija posle 5 nedelja je deo rada.</p>
+              </sc-if>
+            </div>
+            <div style="border-bottom:1px solid #E4D2C2">
+              <div onClick="{{ f4 }}" style="cursor:pointer;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:22px 0" style-hover="color:#9A6355">
+                <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:500;margin:0;color:#9A6355">Da li AWT Shockwave terapija zaista deluje u borbi protiv celulita?</h3>
+                <span style="font-size:22px;line-height:1;color:#9A6355;flex:none">{{ s4 }}</span>
+              </div>
+              <sc-if value="{{ isF4 }}" hint-placeholder-val="{{ false }}">
+                <div style="margin:0 0 24px;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:52ch"><div>Da, reč je o naučno dokazanom tretmanu koji može dati odlične rezultate. Ipak, kao i kod svakog tretmana, važno je da postoje prave indikacije i da se terapija odabere u skladu sa Vašim stanjem.</div></div>
+              </sc-if>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ USLUGE ============ -->
+  <sc-if value="{{ isUsluge }}" hint-placeholder-val="{{ false }}">
+  <div>
+    <div style="padding:clamp(28px,3.5vw,52px) clamp(20px,5vw,64px) 0;max-width:1408px;margin:0 auto">
+      <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">Usluge</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(30px,4.4vw,56px);line-height:1.2;margin:0 0 18px;color:#9A6355">Četiri tretmana, <br>jedan pristup</h2>
+      <p style="margin:0;color:#6B5348;max-width:52ch">Za svaki tretman pravimo plan po Vašoj koži i tipu dlačica, radimo na proverenim aparatima i unapred kažemo koliko termina i koliki trošak Vas čeka. Bez improvizacije i bez skrivenih troškova.</p>
+    </div>
+
+    <!-- 01 LASER -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px);max-width:1408px;margin:0 auto">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:clamp(28px,4vw,60px);align-items:center">
+        <div>
+          <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">01 / Najtraženije</div>
+          <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(32px,4.2vw,52px);line-height:1.2;margin:0 0 20px;color:#9A6355">Laserska <br>epilacija</h2>
+          <div data-mobile-photo="1" style="display:none;background:url(&quot;images/epilacija.jpg&quot;) center / cover no-repeat;border-radius:8px;aspect-ratio:4/3;margin:0 0 20px"></div>
+          <p style="margin:0 0 12px;color:#6B5348;max-width:56ch">Diodni laser uništava koren dlake u fazi rasta, uz kontinuirano hlađenje kože. Posle serije od 6 do 8 tretmana dlačice se ne vraćaju, nema brijanja, urastanja ni iritacije.</p>
+          <p style="margin:0 0 12px;color:#6B5348;max-width:56ch">Tretmani se ponavljaju u ritmu od 4 do 6 nedelja, koliko je potrebno da nova generacija dlačica uđe u fazu rasta. Radimo Vam plan po zonama, pa unapred znate koliko termina Vas čeka i koliki je ukupan trošak.&nbsp;</p>
+          <p style="margin:0;color:#6B5348;max-width:56ch">Nije za trudnice, sveže preplanulu kožu i sede dlačice</p>
+          <div onClick="{{ priceLaser }}" style="cursor:pointer;display:inline-block;margin-top:26px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;color:#6E5140;border-bottom:1px solid #D8BFA9;padding-bottom:5px" style-hover="color:#9A6355;border-color:#9A6355">Cene za ovaj tretman</div>
+        </div>
+        <div data-media="1" data-owner-photo="1" style="background: url(&quot;images/epilacija.jpg&quot;) center / cover no-repeat; border-radius: 8px; aspect-ratio:auto;width:520px;max-width:100%;height:390px;justify-self:center;align-self:center"></div>
+      </div>
+    </div>
+
+    <!-- 02 AWT -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px);max-width:1408px;margin:0 auto">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:clamp(28px,4vw,60px);align-items:center">
+        <div data-media="1" data-owner-photo="1" style="background: url(&quot;images/awt.jpg&quot;) center / cover no-repeat; border-radius: 8px; aspect-ratio:auto;width:520px;max-width:100%;height:390px;justify-self:center;align-self:center"></div>
+        <div>
+          <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">02 / AWT Shockwave</div>
+          <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(32px,4.2vw,52px);line-height:1.2;margin:0 0 20px;color:#9A6355">Terapija <br>za celulit</h2>
+          <div data-mobile-photo="1" style="display:none;background:url(&quot;images/awt.jpg&quot;) center / cover no-repeat;border-radius:8px;aspect-ratio:4/3;margin:0 0 20px"></div>
+          <p style="margin:0 0 18px;color:#6B5348;max-width:56ch">Radimo <strong style="font-weight:500;color:#30221D">AWT Shockwave</strong> terapijom: akustični talasi razbijaju fibrozne pregrade u potkožnom tkivu i pokreću cirkulaciju i sintezu kolagena.</p>
+          <p style="margin:0 0 18px;color:#6B5348;max-width:56ch">Tretman je usmeren na stomak, butine i bokove, gde smanjuje vidljivost celulita i vraća tonus koži. Preporučeno 8 do 10 tretmana, dva puta nedeljno, bez oporavka posle.</p>
+          <p style="margin:0;color:#6B5348;max-width:56ch">Traje 30 do 45 minuta i posle njega odmah nastavljate dan, bez modrica i bez pauze od treninga. Prve promene se vide oko četvrtog tretmana, a najbolji rezultat drži uz redovnu hidrataciju i kretanje.</p>
+          <div onClick="{{ priceAwt }}" style="cursor:pointer;display:inline-block;margin-top:26px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;color:#6E5140;border-bottom:1px solid #D8BFA9;padding-bottom:5px" style-hover="color:#9A6355;border-color:#9A6355">Cene za ovaj tretman</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 TRAJNA ŠMINKA -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px);max-width:1408px;margin:0 auto">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:clamp(28px,4vw,60px);align-items:center">
+      <div>
+        <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">03 / Trajna šminka</div>
+        <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(32px,4.2vw,52px);line-height:1.2;margin:0 0 20px;color:#9A6355">Puder obrve, <br>ajlajner, usne</h2>
+          <div data-mobile-photo="1" style="display:none;background:url(&quot;images/trajna-sminka.jpg&quot;) center / cover no-repeat;border-radius:8px;aspect-ratio:4/3;margin:0 0 20px"></div>
+        <p style="margin:0 0 18px;color:#6B5348;max-width:56ch">Pigment se unosi u površinski sloj kože tehnikom puder senčenja, mekan rezultat bez oštrih ivica. Dva termina: osnovni tretman i korekcija posle 5 nedelja.</p>
+        <p style="margin:0;color:#6B5348;max-width:56ch">Pre igle crtamo oblik i biramo nijansu zajedno sa Vama, pa se radi tek kada ste sigurni. Rezultat drži godinu do dve i bledi ravnomerno, tako da nikada ne izgleda kao stari rad.</p>
+          <div onClick="{{ pricePmu }}" style="cursor:pointer;display:inline-block;margin-top:26px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;color:#6E5140;border-bottom:1px solid #D8BFA9;padding-bottom:5px" style-hover="color:#9A6355;border-color:#9A6355">Cene za ovaj tretman</div>
+      </div>
+      <div data-media="1" data-owner-photo="1" style="background: url(&quot;images/trajna-sminka.jpg&quot;) center / cover no-repeat; border-radius: 8px; aspect-ratio:auto;width:520px;max-width:100%;height:390px;justify-self:center;align-self:center"></div>
+      </div>
+    </div>
+
+    <!-- 04 LASH LIFT -->
+    <div style="padding:clamp(40px,4vw,64px) clamp(20px,5vw,64px);max-width:1408px;margin:0 auto">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap:clamp(28px,4vw,60px);align-items:center">
+      <div data-media="1" data-owner-photo="1" style="border-radius:8px;overflow:hidden;width:520px;max-width:100%;height:390px;justify-self:center;align-self:center"><img src="images/lashlift-usluge.jpg" alt="Lash lift, detalj oka" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block"></div>
+      <div>
+        <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">04 / Lash lift</div>
+        <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(32px,4.2vw,52px);line-height:1.2;margin:0 0 20px;color:#9A6355">Otvoren pogled, <br>bez&nbsp;ekstenzija</h2>
+          <div data-mobile-photo="1" style="display:none;background:url(&quot;images/lashlift-usluge.jpg&quot;) center / cover no-repeat;border-radius:8px;aspect-ratio:4/3;margin:0 0 20px"></div>
+        <p style="margin:0 0 18px;color:#6B5348;max-width:56ch">Sopstvene trepavice se podižu od korena i fiksiraju, uz negu keratinom. Bez lepka i bez dnevnog održavanja.</p>
+        <p style="margin:0;color:#6B5348;max-width:56ch">Tretman traje oko sat vremena, a efekat drži 6 do 8 nedelja, koliko je i prirodni ciklus trepavice. Uz bojenje pogled je definisan i kada uopšte ne stavite maskaru.</p>
+          <div onClick="{{ priceLash }}" style="cursor:pointer;display:inline-block;margin-top:26px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase;color:#6E5140;border-bottom:1px solid #D8BFA9;padding-bottom:5px" style-hover="color:#9A6355;border-color:#9A6355">Cene za ovaj tretman</div>
+      </div>
+      </div>
+    </div>
+
+    <div style="background:#6E5140;color:#FFF6EE;padding:clamp(46px,6vw,96px) clamp(20px,5vw,64px)">
+      <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+        <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(30px,4vw,46px);line-height:1.2;margin:0;color:#FFFCF9;max-width:22ch">Izabrali ste tretman?</h2>
+        <div onClick="{{ goKontakt }}" style="cursor:pointer;background:#E8CDBB;color:#30221D;padding:17px 40px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase" style-hover="background:#FFFCF9">Zakažite termin</div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ CENOVNIK ============ -->
+  <sc-if value="{{ isCenovnik }}" hint-placeholder-val="{{ false }}">
+  <div>
+    <div style="padding:clamp(28px,3.5vw,52px) clamp(20px,5vw,64px) 0;max-width:1408px;margin:0 auto">
+      <div style="margin-bottom:clamp(26px,4.4vw,64px)">
+        <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(34px,4.4vw,56px);line-height:1.2;margin:0 0 8px;color:#9A6355">Cenovnik</h2>
+        <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.22em;text-transform:uppercase;color:#30221D">Bez skrivenih troškova</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(32px,4vw,56px);align-items:start">
+        <div>
+          <h3 id="price-laser" style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:28px;margin:0;color:#9A6355">Laserska epilacija</h3>
+          <div style="border-top:1px solid #D8BFA9;margin-top:24px">
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:13px 0;border-bottom:1px solid #D8BFA9;font-size:clamp(9px,2.6vw,10px);letter-spacing:0.14em;text-transform:uppercase;color:#8A6E5F"><span>Zona</span><span>Cena</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Ruke + Pazuh</span><span style="color:#6B5348">4.500</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Pazuh + Intimna zona</span><span style="color:#6B5348">4.500</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>1/2 Nogu + Intimna zona</span><span style="color:#6B5348">6.000</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Cele noge + Intimna zona</span><span style="color:#6B5348">8.200</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>1/2 Nogu + Intimna zona + pazuh</span><span style="color:#6B5348">7.500</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Cele noge + Intimna zona + pazuh</span><span style="color:#6B5348">10.000</span></div>
+          </div>
+        </div>
+        <div>
+          <div style="background:#F7EFE7;border-radius:8px;padding:26px 28px;margin-bottom:28px">
+            <h4 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.18em;text-transform:uppercase;margin:0 0 10px;color:#30221D">Popust na pakete</h4>
+            <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348">Uz 3 uplaćena tretmana ostvarujete 20% popusta, a uz 6 uplaćenih tretmana 25% popusta.</p>
+          </div>
+          <h3 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:28px;margin:0;color:#9A6355">Celo telo, paketi</h3>
+          <div style="border-top:1px solid #D8BFA9;margin-top:24px">
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:13px 0;border-bottom:1px solid #D8BFA9;font-size:clamp(9px,2.6vw,10px);letter-spacing:0.14em;text-transform:uppercase;color:#8A6E5F"><span>Paket</span><span>Cena</span></div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Celo telo, 1 tretman</span><span style="color:#6B5348">15.000</span></div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Celo telo, 3 tretmana</span><span style="color:#6B5348">29.500</span></div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Celo telo, 6 tretmana</span><span style="color:#6B5348">53.000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:clamp(42px,5vw,80px) clamp(20px,5vw,64px) 0;max-width:1408px;margin:0 auto">
+      <h3 id="price-pmu" style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:28px;margin:0;color:#9A6355">Trajna šminka</h3>
+      <div style="border-top:1px solid #D8BFA9;margin-top:24px;max-width:720px">
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:13px 0;border-bottom:1px solid #D8BFA9;font-size:clamp(9px,2.6vw,10px);letter-spacing:0.14em;text-transform:uppercase;color:#8A6E5F"><span>Tretman</span><span>Cena</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Trajna šminka obrva</span><span style="color:#6B5348">17.600</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Trajna šminka usana</span><span style="color:#6B5348">21.100</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Prva korekcija</span><span style="color:#6B5348">5.900</span></div>
+      </div>
+    </div>
+
+    <div style="padding:clamp(42px,5vw,80px) clamp(20px,5vw,64px) 0;max-width:1408px;margin:0 auto">
+      <h3 id="price-awt" style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:28px;margin:0;color:#9A6355">AWT Shockwave</h3>
+      <div data-stack="1" style="display:flex;flex-wrap:wrap;gap:clamp(24px,3vw,40px);align-items:flex-start">
+      <div style="flex:1 1 560px;min-width:0;border-top:1px solid #D8BFA9;margin-top:24px">
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,12px);padding:13px 0;border-bottom:1px solid #D8BFA9;font-size:clamp(9px,2.6vw,10px);letter-spacing:0.12em;text-transform:uppercase;color:#8A6E5F"><span>Regije</span><span>1×</span><span>4×</span><span>8×</span><span>12×</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,12px);padding:12px 0;border-bottom:1px solid #E4D2C2"><span>1 regija</span><span style="color:#6B5348">2.900</span><span style="color:#6B5348">10.500</span><span style="color:#6B5348">20.000</span><span style="color:#6B5348">28.000</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,12px);padding:12px 0;border-bottom:1px solid #E4D2C2"><span>2 regije</span><span style="color:#6B5348">5.300</span><span style="color:#6B5348">18.800</span><span style="color:#6B5348">35.000</span><span style="color:#6B5348">50.500</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:clamp(6px,1.6vw,12px);padding:12px 0;border-bottom:1px solid #E4D2C2"><span>3 regije</span><span style="color:#6B5348">7.000</span><span style="color:#6B5348">25.000</span><span style="color:#6B5348">47.000</span><span style="color:#6B5348">67.500</span></div>
+      </div>
+      <div style="flex:0 1 320px;min-width:0;margin-top:24px;background:#F7EFE7;border-radius:8px;padding:24px 26px">
+        <h4 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.18em;text-transform:uppercase;margin:0 0 14px;color:#30221D">Kako se računa popust</h4>
+        <div style="border-top:1px solid #E4D2C2;font-size:15px">
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E4D2C2"><span style="color:#6B5348">4 tretmana</span><span style="color:#30221D">10% popusta</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E4D2C2"><span style="color:#6B5348">8 tretmana</span><span style="color:#30221D">15% popusta</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E4D2C2"><span style="color:#6B5348">12 tretmana</span><span style="color:#30221D">20% popusta</span></div>
+        </div>
+        <p style="margin:14px 0 0;font-size:clamp(12px,3.2vw,13px);color:#8A6E5F">Popust je već uračunat u istaknute cene. Brojevi u zaglavlju označavaju broj tretmana.</p>
+      </div>
+      </div>
+    </div>
+
+    <div style="padding:clamp(42px,5vw,80px) clamp(20px,5vw,64px) clamp(64px,9vw,110px);max-width:1408px;margin:0 auto">
+      <h3 id="price-lash" style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:28px;margin:0;color:#9A6355">Lash lift</h3>
+      <div style="border-top:1px solid #D8BFA9;margin-top:24px;max-width:720px">
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:13px 0;border-bottom:1px solid #D8BFA9;font-size:clamp(9px,2.6vw,10px);letter-spacing:0.14em;text-transform:uppercase;color:#8A6E5F"><span>Tretman</span><span>Cena</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Lash lift</span><span style="color:#6B5348">3.500</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Lash lift sa bojenjem</span><span style="color:#6B5348">4.000</span></div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:32px;padding:16px 0;border-bottom:1px solid #E4D2C2"><span>Lash lift + keratin botox</span><span style="color:#6B5348">4.500</span></div>
+      </div>
+    </div>
+
+    <div style="background:#F7EFE7;padding:clamp(44px,5vw,90px) clamp(20px,5vw,64px)">
+      <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:36px">
+        <div style="flex:1 1 260px">
+          <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.18em;text-transform:uppercase;margin:0 0 12px;color:#30221D">Plaćanje</h3>
+          <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:32ch">Gotovinom ili karticom</p>
+        </div>
+        <div style="flex:1 1 420px">
+          <h3 style="font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(11px,3vw,12px);letter-spacing:0.18em;text-transform:uppercase;margin:0 0 12px;color:#30221D">Otkazivanje termina</h3>
+          <p style="margin:0 0 14px;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:56ch">Termin otkazujte najkasnije 24 sata pre dolaska. Otkazivanje na dan tretmana računa se kao iskorišćen termin ako imate unapred uplaćen paket.</p>
+          <p style="margin:0;font-size:clamp(14px,3.6vw,15px);color:#6B5348;max-width:56ch">Ako tretman nije unapred uplaćen, a termin otkažete na sam dan, novi termin zakazujemo nakon uplate 50% cene prvog tretmana. Evidenciju o otkazanim terminima vodimo interno. Ova pravila štite vreme klijentkinja koje dolaze redovno i na vreme, i hvala Vam na razumevanju.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ ZAKAZIVANJE ============ -->
+  <sc-if value="{{ isKontakt }}" hint-placeholder-val="{{ false }}">
+  <div>
+    <div style="padding:clamp(28px,3.5vw,52px) clamp(20px,5vw,64px) clamp(48px,6vw,80px);max-width:1408px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,80px);align-items:start">
+      <div>
+      
+      <h2 style="font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:0.02em;font-size:clamp(32px,4.6vw,58px);line-height:1.2;margin:0 0 18px;color:#9A6355">Pozovite i dogovaramo <br>termin odmah</h2>
+      <p style="margin:0 0 40px;color:#6B5348;max-width:48ch">Termini se dogovaraju telefonom. Možete da pozovete ili da nam pišete na broj:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+        <span style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:0.04em;font-size:clamp(26px,3.4vw,42px);color:#30221D;border-bottom:2px solid #B78F86;padding-bottom:6px;white-space:nowrap">{{ phone }}</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; flex-direction: row">
+        <span style="display:flex;align-items:center;gap:10px;background:#6E5140;color:#FFFCF9;padding:15px 30px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.38-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.35.99 2.51c.12.17 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"></path></svg>WhatsApp poruka</span>
+        <span style="display:flex;align-items:center;gap:10px;border:1px solid #DCC3AE;color:#593E32;padding:15px 30px;border-radius:6px;font-size:clamp(11px,3vw,12px);letter-spacing:0.16em;text-transform:uppercase"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="flex:none"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>Instagram poruka</span>
+      </div>
+      <p style="margin:22px 0 0;font-size:clamp(13px,3.4vw,14px);color:#8A6E5F;max-width:46ch">Ako se ne javimo, u toku je tretman. Pošaljite poruku i uzvraćamo poziv istog dana.</p>      </div>
+      <div>
+        <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px">Radno vreme</div>
+        <div style="font-family:'Oswald',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0.03em;font-size:clamp(22px,2.6vw,30px);line-height:1.35;color:#30221D">PONEDELJAK - SUBOTA</div>
+        <div style="font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:0.03em;font-size:clamp(22px,2.4vw,28px);line-height:1.2;color:#30221D;margin-top:0">09:00 - 20:00</div>
+        <p style="margin:10px 0 0;font-size:clamp(14px,3.6vw,15px);color:#6B5348">Nedeljom ne radimo.</p>
+
+        <div style="font-size:clamp(10px,2.8vw,11px);letter-spacing:0.2em;text-transform:uppercase;color:#30221D;margin-bottom:10px;margin-top:32px">Adresa</div>
+        <p style="margin:0 0 32px;font-size:clamp(15px,4vw,17px);color:#30221D">Kralja Milutina, Vračar, Beograd</p>
+        <div style="border-radius:8px;overflow:hidden;aspect-ratio:4/3;min-height:240px">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2561.8298862712436!2d20.46245737623818!3d44.80293597107086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475a7009c2f9a315%3A0x7c0a199cc56e643f!2z0JrRgNCw0ZnQsCDQnNC40LvRg9GC0LjQvdCwLCDQkdC10L7Qs9GA0LDQtA!5e0!3m2!1ssr!2srs!4v1786628388587!5m2!1ssr!2srs" title="Lokacija studija na mapi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- FOOTER -->
+  <div style="background:#30221D;color:#EFDFD2;padding:clamp(44px,6vw,84px) clamp(20px,5vw,64px)">
+    <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px;align-items:start">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:0.16em;text-transform:uppercase;color:#FFFCF9;margin-bottom:14px">{{ studioName }}</div>
+        
+      </div>
+      <div style="display:grid;gap:10px;font-size:clamp(11px,3vw,13px);letter-spacing:0.12em;text-transform:uppercase">
+        <div onClick="{{ goUsluge }}" style="cursor:pointer;transition:color .2s ease" style-hover="color:{{ navHover }}">Usluge</div>
+        <div onClick="{{ goCenovnik }}" style="cursor:pointer;transition:color .2s ease" style-hover="color:{{ navHover }}">Cenovnik</div>
+        <div onClick="{{ goKontakt }}" style="cursor:pointer;transition:color .2s ease" style-hover="color:{{ navHover }}">Zakazivanje</div>
+      </div>
+      <div style="display:grid;gap:12px;font-size:clamp(13px,3.4vw,14px);color:#C4AA9A">
+        <span style="display:flex;align-items:center;gap:9px;white-space:nowrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EFDFD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.26-1.26a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          {{ phone }}
+        </span>
+        <span style="display:flex;align-items:center;gap:9px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EFDFD2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          Kralja Milutina, Vračar, Beograd
+        </span>
+        <div style="display:flex;gap:14px;align-items:center">
+          <span style="color:#EFDFD2;display:flex">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          </span>
+          <span style="color:#EFDFD2;display:flex">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.38-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.83-.85 2.02s.87 2.35.99 2.51c.12.17 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"></path></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;studioName&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;Studio Lepote&quot;, &quot;tsType&quot;: &quot;string&quot; },
+  &quot;phone&quot;: { &quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;064 123123&quot;, &quot;tsType&quot;: &quot;string&quot; }
+}">
+class Component extends DCLogic {
+  state = { page: 'cenovnik', sent: false, faq: 0 };
+
+  toggleFaq(i) {
+    this.setState((s) => ({ faq: s.faq === i ? null : i }));
+  }
+
+  faqVals() {
+    const out = {};
+    for (let i = 0; i < 5; i++) {
+      out['isF' + i] = this.state.faq === i;
+      out['s' + i] = this.state.faq === i ? '–' : '+';
+      out['f' + i] = () => this.toggleFaq(i);
+    }
+    return out;
+  }
+
+  go(page) {
+    const files = { home: 'index.html', usluge: 'usluge.html', cenovnik: 'cenovnik.html', kontakt: 'zakazivanje.html' };
+    if (page === this.state.page) { this.setState({ menuOpen: false }, () => window.scrollTo(0, 0)); return; }
+    window.location.href = files[page];
+  }
+
+  goPrice(id) {
+    if (this.state.page !== 'cenovnik') { window.location.href = 'cenovnik.html#' + id; return; }
+    this.setState({ page: 'cenovnik' }, () => {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }));
+    });
+  }
+
+  syncHeroOffset() {
+    const nav = document.querySelector('[data-nav-bar]');
+    const hero = document.querySelector('[data-hero]');
+    if (!nav || !hero) return;
+    const h = Math.round(nav.getBoundingClientRect().height);
+    hero.style.marginTop = '-' + h + 'px';
+  }
+
+  scrollToHash() {
+    const id = (window.location.hash || '').slice(1);
+    if (!id) return;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 120, behavior: 'smooth' });
+    }));
+  }
+
+  componentDidMount() {
+    this.scrollToHash();
+    this.onResize = () => this.syncHeroOffset();
+    window.addEventListener('resize', this.onResize);
+    requestAnimationFrame(() => this.syncHeroOffset());
+    this.queueReveal();
+    this.onLoad = () => this.queueReveal();
+    window.addEventListener('load', this.onLoad);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.queueReveal());
+  }
+
+  componentDidUpdate(prevProps, prevState) {
+    if (prevState.page !== this.state.page) {
+      this.queueReveal();
+      requestAnimationFrame(() => this.syncHeroOffset());
+    }
+  }
+
+  queueReveal() {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      try {
+        this.setupReveal();
+      } catch (err) {
+        console.warn('setupReveal failed:', err && err.message ? err.message : err);
+      }
+    }));
+  }
+
+  componentWillUnmount() {
+    if (this.io) this.io.disconnect();
+    if (this.onLoad) window.removeEventListener('load', this.onLoad);
+    if (this.onResize) window.removeEventListener('resize', this.onResize);
+    if (this.onRevealScroll) window.removeEventListener('scroll', this.onRevealScroll);
+    clearInterval(this.revealSweep);
+  }
+
+
+
+  setupReveal() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.innerWidth < 768) return; // na telefonu bez skrivanja sadržaja
+    const root = this.el || document.body;
+    if (!root) return;
+    if (this.io) { this.io.disconnect(); this.io = null; }
+
+    const targets = [];
+    root.querySelectorAll('h2, h3, p, iframe, [style*="aspect-ratio"]').forEach((n) => {
+      if (n.closest('[data-nav-bar]') || n.closest('[data-no-reveal]')) return;
+      const block = n.closest('div[style*="padding"]') || n;
+      if (!block || block === root) return;
+      const cs = getComputedStyle(block);
+      if (cs.position === 'absolute' || cs.position === 'fixed' || cs.position === 'sticky') return;
+      if (!targets.includes(block)) targets.push(block);
+    });
+
+    const show = (el) => {
+      el.dataset.revealed = '0';
+      el.style.transition = 'opacity 900ms cubic-bezier(0.22,1,0.36,1), transform 900ms cubic-bezier(0.22,1,0.36,1)';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    };
+
+    targets.slice(0, 60).forEach((el, i) => {
+      if (el.dataset.revealed === '0') return;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95) { show(el); return; }
+      el.dataset.revealed = '1';
+      el.style.transition = 'none';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(18px)';
+      el.style.transitionDelay = (i % 3) * 70 + 'ms';
+    });
+
+    // jedan trajni sweep: sve što uđe u vidno polje se prikazuje; ništa ne može ostati skriveno
+    if (!this.revealSweepStarted) {
+      this.revealSweepStarted = true;
+      const sweep = () => {
+        document.querySelectorAll('[data-revealed="1"]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.95) show(el);
+        });
+      };
+      this.onRevealScroll = sweep;
+      window.addEventListener('scroll', sweep, { passive: true });
+      window.addEventListener('resize', sweep);
+      this.revealSweep = setInterval(sweep, 500);
+      sweep();
+    } else if (this.onRevealScroll) {
+      this.onRevealScroll();
+    }
+  }
+
+  scrollRail(dir) {
+    const el = this.rail;
+    if (!el) return;
+    const card = el.firstElementChild;
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+
+  renderVals() {
+    const p = this.state.page;
+    const rule = (k) => (p === k ? '#E8CDBB' : 'transparent');
+    const hero = {
+      home: {
+        kicker: 'Studio lepote, Beograd',
+        title: ['Vaša lepota, ', 'naša strast'],
+        text: 'Laserska epilacija, anticelulit tretmani, trajna šminka, lash lift'
+      },
+      usluge: {
+        kicker: 'Četiri tretmana',
+        title: ['Usluge', 'studija'],
+        text: 'Laserska epilacija, trajna šminka, AWT Shockwave i lash lift.'
+      },
+      cenovnik: {
+        kicker: 'Cene',
+        title: ['Sve cene na', 'jednom mestu'],
+        text: 'Bez skrivenih troškova, cena uključuje pripremu, tretman i negu.'
+      },
+      kontakt: {
+        kicker: 'Kontakt',
+        title: ['Rezervišite', 'svoj termin'],
+        text: 'Odgovaramo u toku dana, u radno vreme.'
+      }
+    }[p];
+    return {
+      ...this.faqVals(),
+      studioName: this.props.studioName ?? 'Studio Lepote',
+      phone: this.props.phone ?? '064 123123',
+      phoneHref: (this.props.phone ?? '064 123123').replace(/[^\d+]/g, ''),
+      waNumber: (this.props.phone ?? '064 123123').replace(/\D/g, '').replace(/^0/, '381'),
+      heroKicker: hero.kicker,
+      heroText: hero.text,
+      heroTitle: React.createElement(React.Fragment, null, hero.title[0], React.createElement('br'), hero.title[1]),
+      isHome: p === 'home',
+      navBg: 'rgba(89,62,50,0.72)',
+      navInk: '#FFF6EE',
+      navHover: '#E3A184',
+      isUsluge: p === 'usluge',
+      isCenovnik: p === 'cenovnik',
+      isKontakt: p === 'kontakt',
+      navHome: rule('home'),
+      navUsluge: rule('usluge'),
+      navCenovnik: rule('cenovnik'),
+      navKontakt: rule('kontakt'),
+      menuOpen: !!this.state.menuOpen,
+      burgerPath: this.state.menuOpen ? 'M5 5l14 14M19 5L5 19' : 'M3 6h18M3 12h18M3 18h18',
+      toggleMenu: () => this.setState((st) => ({ menuOpen: !st.menuOpen }), () => this.syncHeroOffset()),
+      pageRef: (el) => { this.el = el; },
+
+      railRef: (el) => { this.rail = el; },
+      railPrev: () => this.scrollRail(-1),
+      railNext: () => this.scrollRail(1),
+      priceLaser: () => this.goPrice('price-laser'),
+      priceAwt: () => this.goPrice('price-awt'),
+      pricePmu: () => this.goPrice('price-pmu'),
+      priceLash: () => this.goPrice('price-lash'),
+      goHome: () => this.go('home'),
+      goUsluge: () => this.go('usluge'),
+      goCenovnik: () => this.go('cenovnik'),
+      goKontakt: () => this.go('kontakt'),
+      submit: () => this.setState({ sent: true }),
+      formNote: this.state.sent ? 'Zahtev je poslat, javljamo se u toku dana.' : 'Odgovaramo u roku od nekoliko sati.'
+    };
+  }
+}
+</script>
+</body>
+</html>
